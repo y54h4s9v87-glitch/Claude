@@ -1,7 +1,7 @@
 // Page logic: the team, the roll call itself, the board, and the sound. The 3D lives in stage.js.
 import { createStage } from "./stage.js";
 
-// Sample team. s: here (working or done), ask (needs an answer), stuck (stopped reporting).
+// Sample team. s: here (working or done), ask (needs an answer), stuck (went quiet: said it was working, then sent nothing for 20 minutes or more).
 const SAMPLE = ["Researcher", "Writer", "Inbox", "Builder", "Tester", "Scheduler", "Bookkeeper", "Night shift"];
 const REPLIES = [
   { s: "here", state: "Working", text: "Reading the last 3 of 12 sources.", ago: "1 min ago" },
@@ -9,7 +9,7 @@ const REPLIES = [
   { s: "ask", state: "Needs you", text: "Can I send the reply to the supplier?", ago: "6 min ago" },
   { s: "here", state: "Done", text: "The signup form is finished.", ago: "9 min ago" },
   { s: "here", state: "Working", text: "Running the checks again.", ago: "Just now" },
-  { s: "stuck", state: "Stuck", text: "No report since it started the export.", ago: "42 min ago" },
+  { s: "stuck", state: "Went quiet", text: "Started the export. No word since.", ago: "42 min ago" },
   { s: "here", state: "Done", text: "All 31 receipts are filed.", ago: "14 min ago" },
   { s: "here", state: "Working", text: "Backing up today's files.", ago: "3 min ago" },
 ];
@@ -35,7 +35,7 @@ function load() {
 }
 
 function drawBoard() {
-  const rank = { stuck: 0, ask: 1, here: 2 };
+  const rank = { ask: 0, stuck: 1, here: 2 };
   $("rows").replaceChildren(...[...team].sort((a, b) => rank[a.s] - rank[b.s]).map(a => {
     const li = document.createElement("li");
     li.className = a.s;
@@ -49,7 +49,7 @@ function drawBoard() {
 const tally = () => {
   const n = s => team.filter(a => a.s === s).length;
   const ok = n("here"), stuck = team.filter(a => a.s === "stuck").map(a => a.name), ask = team.filter(a => a.s === "ask").map(a => a.name);
-  return [`${ok} of ${team.length} ${ok === 1 ? "is" : "are"} fine.`, stuck.length && `${stuck.join(", ")} stopped reporting.`, ask.length && `${ask.join(", ")} needs an answer.`].filter(Boolean).join(" ");
+  return [`${ok} of ${team.length} ${ok === 1 ? "is" : "are"} fine.`, stuck.length && `${stuck.join(", ")} went quiet.`, ask.length && `${ask.join(", ")} needs an answer.`].filter(Boolean).join(" ");
 };
 const line = a => a.s === "stuck" ? `${a.name}? No answer.` : a.s === "ask" ? `${a.name}: Here. ${a.text}` : `${a.name}: Here. ${a.text}`;
 

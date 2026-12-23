@@ -7,7 +7,6 @@
 <meta name="claude:search" content="Product page for Bot Roll Call, a private status page for people who run several AI agents. A 3D line of robots answers a spoken roll call, one stays silent, and visitors can put their own agents' names in the line. Dark studio look with warm white robots and one orange accent. Also an agent dashboard demo or landing page.">
 <meta name="description" content="One private page on your Mac that shows what each AI agent is doing, what is stuck and what needs your answer.">
 <link rel="stylesheet" href="style.css">
-<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
 </head>
 <body>
 <header class="top">
@@ -18,7 +17,7 @@
 <main>
 <section class="hero">
   <div class="say">
-    <h1>One of your agents has stopped. Which one?</h1>
+    <h1>One of your agents went quiet. Which one?</h1>
     <p>Bot Roll Call is a private page on your Mac. It shows what each AI agent is doing, what is stuck and what needs your answer.</p>
   </div>
   <div id="stage">
@@ -57,7 +56,7 @@
   <h2>How it works</h2>
   <ol>
     <li><h3>Your agent reports in</h3><p>It runs one short command to say what it is doing. That works with tools like Claude Code.</p></li>
-    <li><h3>The page updates</h3><p>It lives on your own Mac and keeps every agent in one list: what it is doing, what is stuck, what needs you.</p></li>
+    <li><h3>The page updates</h3><p>It lives on your own Mac and lists every agent that reports. If one says it is working and then sends nothing for 20 minutes, the page says so.</p></li>
     <li><h3>You answer the right one</h3><p>You see who is waiting and what they asked, then reply in that agent's own chat.</p></li>
   </ol>
 </section>
@@ -65,7 +64,7 @@
 <section id="price">
   <div>
     <p class="big">$250</p>
-    <p>Once, set up on your Mac. Full refund within 7 days.</p>
+    <p>Once, set up on your Mac. Full refund within 7 days of setup.</p>
     <p class="want">Want it? Reply to the post or message that sent you here.</p>
   </div>
   <div>

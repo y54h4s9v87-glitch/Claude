@@ -1,5 +1,5 @@
 // The 3D line-up: hovering bots in a dark studio, lit by softboxes, over a polished floor.
-import * as THREE from "three";
+import * as THREE from "./vendor/three.module.min.js";
 import { RoundedBoxGeometry } from "./vendor/RoundedBoxGeometry.js";
 import { Reflector } from "./vendor/Reflector.js";
 
