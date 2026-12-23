@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bot Roll Call</title>
+<meta name="claude:search" content="Product page for Bot Roll Call, a private status page for people who run several AI agents. A 3D line of robots answers a spoken roll call, one stays silent, and visitors can put their own agents' names in the line. Dark studio look with warm white robots and one orange accent. Also an agent dashboard demo or landing page.">
+<meta name="description" content="One private page on your Mac that shows what each AI agent is doing, what is stuck and what needs your answer.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <b>Bot Roll Call</b>
+  <nav><a href="#board">The page</a><a href="#how">How it works</a><a href="#price">Price</a></nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="say">
+    <h1>One of your agents went quiet. Which one?</h1>
+    <p>Bot Roll Call is a private page on your Mac. It shows what each AI agent is doing, what is stuck and what needs your answer.</p>
+  </div>
+  <div id="stage">
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div id="labels"></div>
+    <p id="caption" role="status"></p>
+  </div>
+  <div class="bar">
+    <button id="loud" class="main" type="button">Call the roll out loud</button>
+    <button id="quiet" type="button">Call it silently</button>
+    <span id="tally"></span>
+  </div>
+</section>
+
+<section class="names">
+  <div>
+    <h2>Put your own agents in the line</h2>
+    <p>Type their names and call the roll again. Names stay in this browser. The replies are made up for the demo.</p>
+  </div>
+  <form id="team">
+    <label for="names">Agent names, separated by commas (up to 8)</label>
+    <input id="names" type="text" maxlength="200" autocomplete="off">
+    <div><button class="main" type="submit">Line them up</button><button id="reset" type="button">Use the sample team</button></div>
+  </form>
+</section>
+
+<section id="board">
+  <div class="head">
+    <h2>What you check instead of every window</h2>
+    <p>Whoever needs you comes first. Sample team, made-up reports.</p>
+  </div>
+  <ul id="rows"></ul>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <ol>
+    <li><h3>Your agent reports in</h3><p>It runs one short command to say what it is doing. That works with tools like Claude Code.</p></li>
+    <li><h3>The page updates</h3><p>It lives on your own Mac and lists every agent that reports. If one says it is working and then sends nothing for 20 minutes, the page says so.</p></li>
+    <li><h3>You answer the right one</h3><p>You see who is waiting and what they asked, then reply in that agent's own chat.</p></li>
+  </ol>
+</section>
+
+<section id="price">
+  <div>
+    <p class="big">$250</p>
+    <p>Once, set up on your Mac. Full refund within 7 days of setup.</p>
+    <p class="want">Want it? Reply to the post or message that sent you here.</p>
+  </div>
+  <div>
+    <h3>Know this before you buy</h3>
+    <ul>
+      <li>You would be the first customer. It has only been installed on the maker's own Mac so far.</li>
+      <li>It shows what agents report. It can't look inside an agent that never reports.</li>
+      <li>The agent has to be able to run a command on your Mac. A chatbot in a browser tab can't.</li>
+      <li>A Mac without Python needs a large free download from Apple first.</li>
+    </ul>
+  </div>
+</section>
+</main>
+
+<footer><span>Bot Roll Call, built with Claude's help.</span><span>3D by <a href="https://github.com/mrdoob/three.js">three.js</a>, MIT license.</span></footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
