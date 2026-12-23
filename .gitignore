@@ -3,3 +3,19 @@ __pycache__/
 .pytest_cache/
 *.db
 .venv/
+
+# Ruflo local secrets and runtime data
+.env
+.env.local
+.env.*.local
+.claude-flow/data/
+.claude-flow/logs/
+.claude-flow/sessions/
+.swarm/
+.claude-flow/metrics/
+.claude-flow/security/
+.claude-flow/policy/
+.claude-flow/swarm/
+.claude-flow/harness-active-policy.json
+.claude-flow/memory-package.json
+.claude-flow/hooks/
