@@ -56,7 +56,7 @@ const line = a => a.s === "stuck" ? `${a.name}? No answer.` : a.s === "ask" ? `$
 /* Sound: the browser's own voice calls the names, and each bot answers with a short chirp. */
 function speak(text) {
   if (!window.speechSynthesis) return wait(500);
-  return Promise.race([wait(1800), new Promise(done => {
+  return Promise.race([wait(4000), new Promise(done => {
     const u = new SpeechSynthesisUtterance(text);
     u.rate = 1.05; u.pitch = .8; u.onend = u.onerror = done;
     speechSynthesis.speak(u);
