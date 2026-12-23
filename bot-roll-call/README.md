@@ -16,3 +16,7 @@ Then go to http://127.0.0.1:8099.
 - `site/vendor/`: three.js 0.187.0 and two of its add-ons (MIT, license included). The two `three.*.min.js` files were minified from the npm package with esbuild, and the add-ons import three.js by its file path, so the page also works where inline scripts are blocked.
 
 The page makes no requests to other sites. Names a visitor types are saved only in their own browser. All agent reports on it are made up, and it says so.
+
+## Online
+
+`.github/workflows/bot-roll-call-page.yml` puts `site/` on GitHub Pages each time a change to it reaches the default branch. It needs Settings > Pages > Source set to "GitHub Actions" once.
